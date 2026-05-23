@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone-frame">
+    <div class="screen" id="screen">
+        <!-- القائمة الرئيسية -->
+        <div id="home-screen">
+            <h1>جوال الوزارة</h1>
+            <div class="app-grid">
+                <button class="app-icon" onclick="openApp('sadad')">سدادي</button>
+                <button class="app-icon" onclick="openApp('citizen')">صوت المواطنين</button>
+                <button class="app-icon" onclick="openApp('report')">رفع بلاغ</button>
+                <button class="app-icon" onclick="openApp('wanted')">المطلوبين</button>
+                <button class="app-icon" onclick="openApp('dates')">التقديمات</button>
+            </div>
+        </div>
+
+        <!-- التطبيقات -->
+        <div id="app-content" class="hidden">
+            <button onclick="goHome()">رجوع</button>
+            <div id="app-body"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function openApp(appId) {
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('app-content').style.display = 'block';
+    let body = document.getElementById('app-body');
+    
+    if(appId === 'sadad') body.innerHTML = '<input placeholder="اسم روبلوكس"><input placeholder="مبلغ المخالفة"><button>سداد</button>';
+    if(appId === 'citizen') body.innerHTML = '<textarea placeholder="ماذا تريد أن تقول؟"></textarea><button>إرسال</button>';
+    if(appId === 'report') body.innerHTML = '<input placeholder="ديسكورد"><input placeholder="روبلوكس"><textarea placeholder="وصف البلاغ"></textarea><button>رفع البلاغ</button>';
+    if(appId === 'wanted') body.innerHTML = '<h2>مطلوبي المدينة: لا يوجد</h2>';
+    if(appId === 'dates') body.innerHTML = '<h3>الداخلية: الاثنين (2ص - 10م)</h3><h3>العدل: الاثنين (2ص - 10م)</h3>';
+}
+function goHome() {
+    document.getElementById('home-screen').style.display = 'block';
+    document.getElementById('app-content').style.display = 'none';
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone-frame">
+    <div class="screen" id="screen">
+        <div id="home-screen">
+            <h1>جوال الوزارة</h1>
+            <div class="app-grid">
+                <button class="app-icon" onclick="openApp('sadad')">سدادي</button>
+                <button class="app-icon" onclick="openApp('citizen')">صوت المواطنين</button>
+                <button class="app-icon" onclick="openApp('report')">رفع بلاغ</button>
+                <button class="app-icon" onclick="openApp('wanted')">المطلوبين</button>
+                <button class="app-icon" onclick="openApp('dates')">التقديمات</button>
+            </div>
+        </div>
+
+        <div id="app-content" class="hidden">
+            <button onclick="goHome()">رجوع</button>
+            <div id="app-body"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function sendToDiscord(appName, dataFields) {
+    const webhookUrl = 'https://discord.com/api/webhooks/1507880211683737603/4p2aYOFKJR63k0Nd7HdVQdfpt4paQBIQ7gW75A-TsOdTWT5pmdu4h2D-Yz7WOvS1s4hu';
+    let message = `**طلب جديد من تطبيق: ${appName}**\n`;
+    for (const [key, value] of Object.entries(dataFields)) {
+        message += `**${key}:** ${value}\n`;
+    }
+    fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: message })
+    }).then(() => alert('تم إرسال الطلب بنجاح!'));
+}
+
+function openApp(appId) {
+    document.getElementById('home-screen').style.display = 'none';
+    document.getElementById('app-content').style.display = 'block';
+    let body = document.getElementById('app-body');
+    
+    if(appId === 'sadad') {
+        body.innerHTML = '<input id="rob" placeholder="اسم روبلوكس"><input id="amt" placeholder="مبلغ المخالفة"><button onclick="sendToDiscord(\'سدادي\', {\'روبلوكس\': document.getElementById(\'rob\').value, \'المبلغ\': document.getElementById(\'amt\').value})">سداد</button>';
+    } else if(appId === 'report') {
+        body.innerHTML = '<input id="disc" placeholder="ديسكورد"><input id="rob" placeholder="روبلوكس"><textarea id="desc" placeholder="وصف البلاغ"></textarea><button onclick="sendToDiscord(\'رفع بلاغ\', {\'ديسكورد\': document.getElementById(\'disc\').value, \'روبلوكس\': document.getElementById(\'rob\').value, \'الوصف\': document.getElementById(\'desc\').value})">رفع البلاغ</button>';
+    } else if(appId === 'wanted') {
+        body.innerHTML = '<h2>مطلوبي المدينة: لا يوجد</h2>';
+    } else if(appId === 'dates') {
+        body.innerHTML = '<h3>الداخلية: الاثنين (2ص - 10م)</h3><h3>العدل: الاثنين (2ص - 10م)</h3>';
+    } else if(appId === 'citizen') {
+        body.innerHTML = '<textarea id="cit" placeholder="ماذا تريد أن تقول؟"></textarea><button onclick="sendToDiscord(\'صوت المواطنين\', {\'الرسالة\': document.getElementById(\'cit\').value})">إرسال</button>';
+    }
+}
+
+function goHome() {
+    document.getElementById('home-screen').style.display = 'block';
+    document.getElementById('app-content').style.display = 'none';
+}
+</script>
+</body>
+</html>
+// مثال لتطبيق "سدادي"
+if(appId === 'sadad') {
+    body.innerHTML = `
+        <input id="rob" placeholder="اسم حسابك روبلوكس">
+        <input id="amt" placeholder="مبلغ سداد المخالفة">
+        <button onclick="sendToDiscord('سدادي', {
+            'حساب روبلوكس': document.getElementById('rob').value,
+            'المبلغ': document.getElementById('amt').value
+        })">إرسال السداد</button>
+    `;
+}
+
+// مثال لتطبيق "رفع بلاغ"
+if(appId === 'report') {
+    body.innerHTML = `
+        <input id="disc" placeholder="اسم حسابك ديسكورد">
+        <input id="rob" placeholder="اسم حسابك روبلوكس">
+        <textarea id="desc" placeholder="وصف البلاغ"></textarea>
+        <button onclick="sendToDiscord('رفع بلاغ', {
+            'ديسكورد': document.getElementById('disc').value,
+            'روبلوكس': document.getElementById('rob').value,
+            'الوصف': document.getElementById('desc').value
+        })">إرسال البلاغ</button>
+    `;
+}
